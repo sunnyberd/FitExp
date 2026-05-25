@@ -1,5 +1,5 @@
 /* FitExp service worker — offline cache for shell assets. */
-const VERSION = 'fitexp-v1';
+const VERSION = 'fitexp-v2';
 const ASSETS = [
   './',
   './index.html',

@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no" />
-  <meta name="theme-color" content="#0a0a0f" />
+  <meta name="theme-color" content="#000000" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="FitExp" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="format-detection" content="telephone=no" />
   <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0f'/%3E%3Cpath d='M14 32h6m24 0h6M24 22v20m16-20v20M20 32h24' stroke='url(%23g)' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23000000'/%3E%3Cg stroke='url(%23g)' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M14 26v12M22 22v20M42 22v20M50 26v12M22 32h20'/%3E%3C/g%3E%3C/svg%3E" />
   <title>FitExp — Тренировки</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,7 +30,20 @@
       <div class="topbar-inner">
         <div class="brand">
           <div class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 12h2m12 0h2M8 8v8m8-8v8M6 12h12" stroke="url(#bg)" stroke-width="2.4" stroke-linecap="round" fill="none"/><defs><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs></svg>
+            <!-- Refined dumbbell mark -->
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="url(#brandGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <defs>
+                <linearGradient id="brandGrad" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0" stop-color="#a78bfa"/>
+                  <stop offset="1" stop-color="#6366f1"/>
+                </linearGradient>
+              </defs>
+              <path d="M5 9v6"/>
+              <path d="M8 6v12"/>
+              <path d="M16 6v12"/>
+              <path d="M19 9v6"/>
+              <path d="M8 12h8"/>
+            </svg>
           </div>
           <div class="brand-text">
             <span class="brand-title">FitExp</span>
@@ -38,7 +51,10 @@
           </div>
         </div>
         <button class="icon-btn" id="streakBtn" aria-label="Серия">
-          <span class="streak-flame">🔥</span>
+          <!-- Lucide flame -->
+          <svg class="icon-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+          </svg>
           <span id="streakNum">0</span>
         </button>
       </div>
@@ -75,7 +91,16 @@
       <ul class="exec-list" id="execList"></ul>
 
       <div class="empty" id="execEmpty" hidden>
-        <div class="empty-emoji">💪</div>
+        <div class="empty-icon" aria-hidden="true">
+          <!-- Lucide dumbbell -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.4 14.4 9.6 9.6"/>
+            <path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/>
+            <path d="m21.5 21.5-1.4-1.4"/>
+            <path d="M3.9 3.9 2.5 2.5"/>
+            <path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/>
+          </svg>
+        </div>
         <h3>Нет тренировки на сегодня</h3>
         <p>Создайте тренировку во вкладке «Программа», и она появится здесь.</p>
         <button class="btn primary" data-goto="workouts">Создать тренировку</button>
@@ -93,7 +118,15 @@
       <ul class="exer-list" id="exerList"></ul>
 
       <div class="empty" id="workoutsEmpty" hidden>
-        <div class="empty-emoji">🏋️‍♂️</div>
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.4 14.4 9.6 9.6"/>
+            <path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/>
+            <path d="m21.5 21.5-1.4-1.4"/>
+            <path d="M3.9 3.9 2.5 2.5"/>
+            <path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/>
+          </svg>
+        </div>
         <h3>Нет тренировок</h3>
         <p>Создайте свою первую тренировку и добавьте упражнения.</p>
         <button class="btn primary" id="emptyAddWorkout">Новая тренировка</button>
@@ -194,25 +227,50 @@
 
   <!-- ========== FAB ========== -->
   <button class="fab" id="fab" aria-label="Добавить">
-    <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 5v14M5 12h14"/>
+    </svg>
   </button>
 
   <!-- ========== BOTTOM NAV ========== -->
   <nav class="tabbar" role="tablist" aria-label="Навигация">
     <button class="tab active" data-view="today" role="tab" aria-selected="true">
-      <svg viewBox="0 0 24 24"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>
+      <!-- Lucide calendar-check -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="18" height="18" x="3" y="4" rx="2"/>
+        <path d="M16 2v4"/>
+        <path d="M8 2v4"/>
+        <path d="M3 10h18"/>
+        <path d="m9 16 2 2 4-4"/>
+      </svg>
       <span>Сегодня</span>
     </button>
     <button class="tab" data-view="workouts" role="tab" aria-selected="false">
-      <svg viewBox="0 0 24 24"><path d="M3 12h2m14 0h2M7 8v8m10-8v8M7 12h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>
+      <!-- Lucide dumbbell -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14.4 14.4 9.6 9.6"/>
+        <path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/>
+        <path d="m21.5 21.5-1.4-1.4"/>
+        <path d="M3.9 3.9 2.5 2.5"/>
+        <path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/>
+      </svg>
       <span>Программа</span>
     </button>
     <button class="tab" data-view="calories" role="tab" aria-selected="false">
-      <svg viewBox="0 0 24 24"><path d="M12 3c2 3 4 5 4 8a4 4 0 11-8 0c0-3 2-5 4-8z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" fill="none"/></svg>
+      <!-- Lucide flame -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+      </svg>
       <span>Калории</span>
     </button>
     <button class="tab" data-view="stats" role="tab" aria-selected="false">
-      <svg viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-7m6 7v-3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>
+      <!-- Lucide bar-chart-3 -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 3v18h18"/>
+        <path d="M18 17V9"/>
+        <path d="M13 17V5"/>
+        <path d="M8 17v-3"/>
+      </svg>
       <span>Статистика</span>
     </button>
   </nav>
@@ -224,7 +282,9 @@
     <div class="sheet-head">
       <h3 id="sheetTitle">Заголовок</h3>
       <button class="icon-close" id="sheetClose" aria-label="Закрыть">
-        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
       </button>
     </div>
     <div class="sheet-body" id="sheetBody"></div>

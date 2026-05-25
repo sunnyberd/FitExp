@@ -195,7 +195,8 @@
       <defs>
         <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="#a78bfa"/>
-          <stop offset="100%" stop-color="#22d3ee"/>
+          <stop offset="50%" stop-color="#818cf8"/>
+          <stop offset="100%" stop-color="#6366f1"/>
         </linearGradient>
       </defs>`;
     document.body.appendChild(svg);
@@ -253,7 +254,14 @@
     const w = state.workouts.find(x => x.id === sess.workoutId);
     if (!w || w.exercises.length === 0) {
       list.innerHTML = `<li class="empty" style="margin-top:0">
-        <div class="empty-emoji">📝</div>
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <path d="M14 2v6h6"/>
+            <path d="M12 18v-6"/>
+            <path d="M9 15h6"/>
+          </svg>
+        </div>
         <h3>В тренировке нет упражнений</h3>
         <p>Добавьте упражнения во вкладке «Программа».</p>
         <button class="btn primary" data-goto="workouts">Перейти к программе</button>
@@ -389,7 +397,14 @@
     const w = state.workouts.find(x => x.id === state.activeWorkoutId);
     if (!w.exercises.length) {
       listEl.innerHTML = `<li class="empty" style="margin-top:8px">
-        <div class="empty-emoji">📝</div>
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <path d="M14 2v6h6"/>
+            <path d="M12 18v-6"/>
+            <path d="M9 15h6"/>
+          </svg>
+        </div>
         <h3>Нет упражнений</h3>
         <p>Нажмите «+», чтобы добавить первое упражнение.</p>
         <button class="btn primary" id="addFirstEx">Добавить упражнение</button>
@@ -600,7 +615,11 @@
       .slice(0, 30);
     if (!entries.length) {
       list.innerHTML = `<li class="empty" style="margin-top:0">
-        <div class="empty-emoji">🍎</div>
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+          </svg>
+        </div>
         <h3>Истории пока нет</h3>
         <p>Начните вводить калории — здесь появятся записи.</p>
       </li>`;
@@ -764,11 +783,11 @@
     // gradient fill
     const grad = ctx.createLinearGradient(0, padT, 0, padT + ch);
     if (opts.warm) {
-      grad.addColorStop(0, 'rgba(245,158,11,0.95)');
-      grad.addColorStop(1, 'rgba(244,114,182,0.55)');
+      grad.addColorStop(0, 'rgba(251,191,36,0.95)');
+      grad.addColorStop(1, 'rgba(249,115,22,0.55)');
     } else {
       grad.addColorStop(0, 'rgba(167,139,250,0.95)');
-      grad.addColorStop(1, 'rgba(34,211,238,0.55)');
+      grad.addColorStop(1, 'rgba(99,102,241,0.55)');
     }
 
     // y baseline grid (3 lines, subtle)
@@ -843,7 +862,7 @@
     ctx.lineWidth = 2;
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
     const grad = ctx.createLinearGradient(0, 0, w, 0);
-    grad.addColorStop(0, '#a78bfa'); grad.addColorStop(1, '#22d3ee');
+    grad.addColorStop(0, '#a78bfa'); grad.addColorStop(1, '#6366f1');
     ctx.strokeStyle = grad;
     ctx.beginPath();
     values.forEach((v, i) => {
